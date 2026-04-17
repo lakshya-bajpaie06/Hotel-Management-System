@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lakshya's Hotel Management System - Premium hotel administration dashboard">
+  <title>Lakshya's - Hotel Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Mobile Overlay -->
+  <div class="mobile-overlay" id="mobileOverlay" onclick="toggleMobileSidebar()"></div>
+
+  <!-- Login Page (shown by default if not logged in) -->
+  <div id="loginPage" class="login-page" style="display:none;">
+    <div class="login-container animate-scale">
+      <div class="login-logo">
+        <div class="login-logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+        </div>
+        <h1>Lakshya's</h1>
+        <p>Hotel Management System</p>
+      </div>
+      <form class="login-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" class="form-input" placeholder="admin@lakshya.com" value="admin@lakshya.com" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="login-password-wrap">
+            <input type="password" id="loginPassword" class="form-input" placeholder="••••••••" value="password" required>
+            <button type="button" class="login-toggle-pw" onclick="togglePassword()">
+              <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="login-row">
+          <label><input type="checkbox" checked> Remember me</label>
+          <a href="#">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn-submit" id="loginBtn">Sign In</button>
+      </form>
+      <p class="login-footer">&copy; 2026 Lakshya's Hotel & Resort. All rights reserved.</p>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="appContainer" class="app" style="display:none;">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+        </div>
+        <div class="sidebar-logo-text">
+          <h1>Lakshya's</h1>
+          <p>Hotel & Resort</p>
+        </div>
+      </div>
+      <nav class="sidebar-nav" id="sidebarNav">
+        <a href="#" class="nav-item active" data-page="dashboard" onclick="navigateTo('dashboard', event)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" data-page="rooms" onclick="navigateTo('rooms', event)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v11a2 2 0 002 2h14a2 2 0 002-2V7"/><path d="M21 7H3l2-4h14l2 4z"/><path d="M7 20v-4h10v4"/></svg>
+          <span>Rooms</span>
+        </a>
+        <a href="#" class="nav-item" data-page="booking" onclick="navigateTo('booking', event)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg>
+          <span>Booking</span>
+        </a>
+        <a href="#" class="nav-item" data-page="customers" onclick="navigateTo('customers', event)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          <span>Customers</span>
+        </a>
+        <a href="#" class="nav-item" data-page="billing" onclick="navigateTo('billing', event)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          <span>Billing</span>
+        </a>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="nav-item" onclick="toggleSidebar()">
+          <svg id="collapseIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+          <span>Collapse</span>
+        </button>
+        <button class="nav-item" onclick="handleLogout()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+
+      <!-- DASHBOARD PAGE -->
+      <div id="page-dashboard" class="page">
+        <div class="topbar">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <button class="mobile-toggle" onclick="toggleMobileSidebar()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+            <div class="topbar-title">
+              <h2>Dashboard</h2>
+              <p>Welcome back, Administrator</p>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <div class="topbar-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="Search..."></div>
+            <button class="topbar-bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><span class="topbar-bell-dot"></span></button>
+            <div class="topbar-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+          </div>
+        </div>
+        <div class="page-content">
+          <div class="stats-grid" id="statsGrid"></div>
+          <div class="charts-grid">
+            <div class="chart-card"><h3>Revenue Overview</h3><canvas id="revenueCanvas"></canvas></div>
+            <div class="chart-card"><h3>Occupancy Rate</h3><div class="bar-chart" id="occupancyChart"></div></div>
+          </div>
+          <div class="data-table-card">
+            <h3>Recent Bookings</h3>
+            <div class="table-wrap"><table class="data-table" id="bookingsTable"></table></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROOMS PAGE -->
+      <div id="page-rooms" class="page" style="display:none;">
+        <div class="topbar">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <button class="mobile-toggle" onclick="toggleMobileSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+            <div class="topbar-title"><h2>Rooms</h2><p>Manage hotel rooms and availability</p></div>
+          </div>
+          <div class="topbar-actions">
+            <button class="topbar-bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><span class="topbar-bell-dot"></span></button>
+            <div class="topbar-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+          </div>
+        </div>
+        <div class="page-content">
+          <div class="filters-bar">
+            <div class="filter-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" id="roomSearch" placeholder="Search rooms..." oninput="filterRooms()"></div>
+            <div class="filter-btns" id="roomTypeFilters"></div>
+            <select class="filter-select" id="roomAvailFilter" onchange="filterRooms()">
+              <option value="All">All Status</option>
+              <option value="Available">Available</option>
+              <option value="Occupied">Occupied</option>
+            </select>
+          </div>
+          <div class="rooms-grid" id="roomsGrid"></div>
+        </div>
+      </div>
+
+      <!-- BOOKING PAGE -->
+      <div id="page-booking" class="page" style="display:none;">
+        <div class="topbar">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <button class="mobile-toggle" onclick="toggleMobileSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+            <div class="topbar-title"><h2>New Booking</h2><p>Create a premium reservation</p></div>
+          </div>
+          <div class="topbar-actions">
+            <button class="topbar-bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><span class="topbar-bell-dot"></span></button>
+            <div class="topbar-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+          </div>
+        </div>
+        <div class="page-content">
+          <form class="booking-form-card animate-fade" onsubmit="handleBooking(event)">
+            <div class="form-header">
+              <div class="form-header-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg></div>
+              <div class="form-header-text"><h3>Reservation Details</h3><p>Fill in the guest information below</p></div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group"><label>Full Name</label><input class="form-input" placeholder="Enter Your Full Name" required></div>
+              <div class="form-group"><label>Email</label><input type="email" class="form-input" placeholder="yourname@gmail.com" required></div>
+              <div class="form-group"><label>Phone</label><input class="form-input" placeholder="+91 00000-00000" required></div>
+              <div class="form-group"><label>Room</label><select class="form-input" id="bookingRoomSelect" required><option value="">Select a room</option></select></div>
+              <div class="form-group"><label>Check In</label><input type="date" class="form-input" required></div>
+              <div class="form-group"><label>Check Out</label><input type="date" class="form-input" required></div>
+              <div class="form-group"><label>Guests</label><select class="form-input"><option>1 Guest</option><option>2 Guests</option><option>3 Guests</option><option>4 Guests</option><option>5 Guests</option><option>6 Guests</option></select></div>
+              <div class="form-group full"><label>Special Requests</label><textarea class="form-input" placeholder="Any special requirements..." rows="3"></textarea></div>
+            </div>
+            <button type="submit" class="btn-submit" id="bookingBtn">Confirm Reservation</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- CUSTOMERS PAGE -->
+      <div id="page-customers" class="page" style="display:none;">
+        <div class="topbar">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <button class="mobile-toggle" onclick="toggleMobileSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+            <div class="topbar-title"><h2>Customers</h2><p>Manage guest records</p></div>
+          </div>
+          <div class="topbar-actions">
+            <button class="topbar-bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><span class="topbar-bell-dot"></span></button>
+            <div class="topbar-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+          </div>
+        </div>
+        <div class="page-content">
+          <div class="filters-bar">
+            <div class="filter-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" id="customerSearch" placeholder="Search customers..." oninput="filterCustomers()"></div>
+            <div class="filter-btns" id="customerStatusFilters"></div>
+          </div>
+          <div class="data-table-card" style="margin-top:0;">
+            <div class="table-wrap"><table class="data-table" id="customersTable"></table></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BILLING PAGE -->
+      <div id="page-billing" class="page" style="display:none;">
+        <div class="topbar">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <button class="mobile-toggle" onclick="toggleMobileSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+            <div class="topbar-title"><h2>Billing</h2><p>Invoices and payment management</p></div>
+          </div>
+          <div class="topbar-actions">
+            <button class="topbar-bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><span class="topbar-bell-dot"></span></button>
+            <div class="topbar-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+          </div>
+        </div>
+        <div class="page-content">
+          <div class="billing-summary" id="billingSummary"></div>
+          <div class="invoices-list" id="invoicesList"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
